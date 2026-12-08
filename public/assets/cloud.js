@@ -205,10 +205,11 @@ async function begin() {
     const token=++generation;
     currentSession?.stop();
     currentSession=null;
+    const wasSignedIn=!!connectedUser;
     connectedUser=user;
     if(!user){
       paintAccount(null);
-      window.KittyWorkspace.activate(null);
+      if(wasSignedIn)window.KittyWorkspace.activate(null);
       syncState('demo','Demo mode');
       return;
     }

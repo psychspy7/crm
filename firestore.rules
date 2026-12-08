@@ -13,7 +13,8 @@ service cloud.firestore {
     function validDeal(id) {
       let doc = request.resource.data;
       let deal = doc.deal;
-      return doc.keys().hasOnly(['deal', 'draft', 'draftChannel', 'revision'])
+      return id.matches('^d[A-Za-z0-9-]{10,80}$')
+        && doc.keys().hasOnly(['deal', 'draft', 'draftChannel', 'revision'])
         && doc.revision is int && doc.revision > 0
         && doc.draft is string && doc.draft.size() <= 3000
         && doc.draftChannel in ['', 'Email', 'WhatsApp']
@@ -23,6 +24,14 @@ service cloud.firestore {
         && deal.amount is int && deal.amount >= 1 && deal.amount <= 99999999
         && deal.stage is int && deal.stage >= 0 && deal.stage <= 5
         && deal.channel in ['Email', 'WhatsApp']
+        && deal.reason is string && deal.reason.size() <= 65
+        && deal.i is int && deal.i >= 0
+        && deal.get('date','') is string && deal.get('date','').size() <= 10
+        && deal.get('createdAt',0) is int
+        && deal.get('email','') is string && deal.get('email','').size() <= 254
+        && deal.get('owner','') is string && deal.get('owner','').size() <= 65
+        && deal.get('nextDate','') is string && deal.get('nextDate','').size() <= 10
+        && deal.get('reached',[]) is list && deal.get('reached',[]).size() <= 6
         && deal.messages is list && deal.messages.size() <= 200
         && deal.notes is list && deal.notes.size() <= 200;
     }

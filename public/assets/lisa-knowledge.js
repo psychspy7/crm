@@ -64,6 +64,10 @@ const LisaKnowledge = (() => {
       const wins=months.flatMap(m=>m.deals);
       return answer('Booked revenue is '+money(sum(wins))+' across '+wins.length+' won opportunities over the last '+months.length+' reporting months.',[pageRef('Revenue chart','Overview')]);
     }
+    if(/follow ups? (due|scheduled)|due (today|this week)|overdue/.test(q)){
+      const due=openDeals().filter(d=>d.nextDate&&d.nextDate<=asOf).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+      return answer(due.length?'Follow-ups due on or before '+asOf+':\n\n'+due.slice(0,8).map(d=>d.company+' · '+d.nextDate+(d.owner?' · '+d.owner:'')).join('\n'):'There are no open deals with a follow-up due on or before '+asOf+'.',due.slice(0,5).map(dealRef));
+    }
     if(/priority|prioriti|attention|review|follow up|next action|focus|at risk/.test(q)){
       return answer(queueDeals.length?'Start with the '+queueDeals.length+' flagged conversations. Ranked by deal value:\n\n'+queueDeals.slice(0,4).map((d,i)=>(i+1)+'. '+d.company+' · '+money(d.amount)+' · '+d.reason+'\n'+next(d)).join('\n\n'):'The review queue is clear. Check the largest open opportunities for their next milestones.',[pageRef('Review queue','Review desk'),...queueDeals.slice(0,3).map(dealRef)],queueDeals[0]?.id)
     }
