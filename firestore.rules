@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedEmail() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function isMember(workspace) {
+      return verifiedEmail()
+        && get(/databases/$(database)/documents/workspaces/$(workspace)/members/$(request.auth.token.email.lower())).data.active == true;
+    }
+    function validDeal(id) {
+      let doc = request.resource.data;
+      let deal = doc.deal;
+      return doc.keys().hasOnly(['deal', 'draft', 'draftChannel', 'revision'])
+        && doc.revision is int && doc.revision > 0
+        && doc.draft is string && doc.draft.size() <= 3000
+        && doc.draftChannel in ['', 'Email', 'WhatsApp']
+        && deal is map && deal.id == id
+        && deal.company is string && deal.company.size() >= 1 && deal.company.size() <= 65
+        && deal.person is string && deal.person.size() >= 1 && deal.person.size() <= 65
+        && deal.amount is int && deal.amount >= 1 && deal.amount <= 99999999
+        && deal.stage is int && deal.stage >= 0 && deal.stage <= 5
+        && deal.channel in ['Email', 'WhatsApp']
+        && deal.messages is list && deal.messages.size() <= 200
+        && deal.notes is list && deal.notes.size() <= 200;
+    }
+    function validEntry(id) {
+      let doc = request.resource.data;
+      return doc.keys().hasOnly(['entry', 'createdAt', 'revision'])
+        && doc.revision == 1
+        && doc.createdAt is int
+        && doc.entry is map && doc.entry.entryId == id
+        && doc.entry.id is string && doc.entry.company is string && doc.entry.company.size() <= 65;
+    }
+    match /workspaces/{workspace} {
+      allow get: if isMember(workspace);
+      match /members/{email} {
+        allow get: if verifiedEmail() && request.auth.token.email.lower() == email;
+      }
+      match /deals/{id} {
+        allow read: if isMember(workspace);
+        allow create: if isMember(workspace) && validDeal(id) && request.resource.data.revision == 1;
+        allow update: if isMember(workspace) && validDeal(id) && request.resource.data.revision == resource.data.revision + 1;
+      }
+      match /{collection}/{id} {
+        allow read: if collection in ['events','runs'] && isMember(workspace);
+        allow create: if collection in ['events','runs'] && isMember(workspace) && validEntry(id);
+      }
+    }
+  }
+}
+

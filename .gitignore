@@ -1,0 +1,6 @@
+.vercel/
+node_modules/
+.env*
+*-debug.log
+service-account*.json
+

@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "deals", "fieldPath": "deal", "indexes": [] },
+    { "collectionGroup": "deals", "fieldPath": "draft", "indexes": [] },
+    { "collectionGroup": "events", "fieldPath": "entry", "indexes": [] },
+    { "collectionGroup": "runs", "fieldPath": "entry", "indexes": [] }
+  ]
+}
+

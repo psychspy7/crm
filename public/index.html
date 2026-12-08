@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111511"><title>KittyCorp CRM</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/lisa.css"><link rel="stylesheet" href="/assets/theme.css"><meta name="description" content="KittyCorp CRM manages deals, conversations and sales reporting, with Lisa as your workspace assistant."></head>
+<body><svg width="0" height="0" aria-hidden="true" class="defs"><defs><linearGradient id="flame" x1=".1" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffc13b"/><stop offset=".48" stop-color="#ff5034"/><stop offset="1" stop-color="#9943c9"/></linearGradient><symbol id="brand" viewBox="0 0 60 60"><path fill="url(#flame)" d="M2 25C-3 49 12 59 30 59c21 0 32-14 29-31C57 15 49 7 42 3c-4 8-15 8-20 0C14 8 6 15 5 26c2 8 9 12 16 9 4-1 6-4 7-6-4-6-4-13 4-21 11 12 7 25-1 31C19 48 5 42 2 25Z"/></symbol></defs></svg>
+<a class="skip-link" href="#main">Skip to workspace</a><div class="app"><aside id="sidebar"><a class="brand" href="#overview" aria-label="KittyCorp CRM home"><svg aria-hidden="true"><use href="#brand"/></svg><span>KittyCorp<span class="brand-crm"> CRM</span></span></a><div class="workspace"><div class="workspace-logo">K</div><div><strong>Sales workspace</strong><small id="workspace-mode">Sample data</small></div></div><p class="nav-label">Workspace</p><nav id="nav"></nav><div class="side-bottom"><div class="sync-status" id="sync-status" role="status"><i></i><span>Demo mode</span></div><button class="workspace-account" type="button" id="workspace-account"><span class="avatar" aria-hidden="true">K</span><span><strong>Team sign-in</strong><small>Open shared workspace</small></span></button></div></aside><div id="shade"></div>
+<div class="surface"><header class="top"><button class="icon-btn mobile-menu" id="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"></button><div class="crumb"><span>Workspace</span><i>/</i><strong id="crumb">Overview</strong></div><div class="k-top-actions"><button class="search-btn" id="search"></button><button type="button" data-k-open="" class="k-launch" aria-controls="kitty-chat" aria-expanded="false"><span aria-hidden="true">✧</span> Ask Lisa</button></div></header><main id="main" tabindex="-1"></main><footer>KittyCorp CRM <span id="footer-mode">Sample workspace</span></footer></div></div><dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<aside id="kitty-chat" aria-labelledby="k-title" hidden>
+  <header class="k-heading">
+    <div class="k-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z"/></svg></div>
+    <div><h2 id="k-title">Lisa</h2><p>Workspace assistant</p></div>
+    <button type="button" data-k-close class="icon-btn" aria-label="Close Lisa">×</button>
+  </header>
+  <div class="k-feed" role="log" aria-label="Conversation with Lisa" aria-live="polite"></div>
+  <form class="k-composer">
+    <label class="sr-only" for="lisa-question">Question for Lisa</label>
+    <textarea id="lisa-question" maxlength="1200" rows="2" required placeholder="Ask about your pipeline or KittyCorp…"></textarea>
+    <div class="k-tools"><button type="button" data-k-reset>New chat</button><button type="submit" class="k-send">Send <span aria-hidden="true">↗</span></button></div>
+  </form>
+</aside>
+<dialog id="login-dialog" aria-labelledby="login-title">
+  <div class="dialog-head"><h2 id="login-title">Team workspace</h2><button type="button" class="icon-btn" id="close-login" aria-label="Close sign-in">×</button></div>
+  <form class="dialog-body" id="login-form">
+    <p id="login-description">Enter your invited email address to receive a secure sign-in link.</p>
+    <label class="fieldlabel" for="work-email">Work email</label><input class="field" id="work-email" type="email" autocomplete="email" maxlength="254" required>
+    <div class="actionrow"><button class="btn primary" id="login-submit" type="submit">Email me a sign-in link</button></div>
+    <p id="login-status" role="status"></p>
+  </form>
+</dialog>
+<script src="/assets/extensions.js"></script>
+<script src="/assets/crm.js"></script>
+<script src="/assets/company-profile.js"></script>
+<script src="/assets/lisa-knowledge.js"></script>
+<script src="/assets/lisa.js"></script>
+<script type="module" src="/assets/cloud.js"></script>
+</body></html>

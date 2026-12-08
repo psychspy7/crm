@@ -19,3 +19,4 @@ Vercel serves the `public` directory. Firebase Auth uses email links, and Firest
 An administrator can invite staff by adding a document at `workspaces/sales/members/<email in lowercase>` in the Firebase console, with the boolean field `active` set to true. To remove access, set it to false. Set `monthlyTarget` on `workspaces/sales` to the sales target in USD. Deploy updated rules with `firebase deploy --only firestore --project kittycorp-crm`.
 
 Company references include the [KittyCorp profile](https://thekittycorp.com/company), [leadership](https://thekittycorp.com/team) and [contact information](https://thekittycorp.com/contact).
+
