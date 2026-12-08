@@ -107,7 +107,10 @@
     try {
       await update(controller.signal);
     } catch (failure) {
-      if (!controller.signal.aborted) error = failure.message;
+      if (!controller.signal.aborted) {
+        error = failure.message;
+        if (failure.code === 'LISA_RECONNECT_REQUIRED') policy = null;
+      }
     } finally {
       if (busyRequest === controller) {
         busyRequest = null;
@@ -217,8 +220,17 @@
       return;
     }
     stopAudio();
+    const language = /\p{Script=Devanagari}/u.test(turn.text) ? 'hi-IN' : 'en-IN';
+    const voices = window.speechSynthesis.getVoices().filter(voice => voice.localService);
+    const voice = voices.find(option => option.lang === language)
+      || voices.find(option => option.lang.toLowerCase().startsWith(language.slice(0,2)));
+    if (!voice) {
+      panel.querySelector('.k-announcement').textContent = 'A local voice for this language is unavailable on this device.';
+      return;
+    }
     speech = new SpeechSynthesisUtterance(turn.text);
-    speech.lang = /\p{Script=Devanagari}/u.test(turn.text) ? 'hi-IN' : 'en-IN';
+    speech.voice = voice;
+    speech.lang = voice.lang;
     window.speechSynthesis.speak(speech);
   }
 

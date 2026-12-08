@@ -31,7 +31,7 @@ const LisaCloud = (() => {
     } catch (error) {
       if (error.name === 'AbortError') throw error;
       if (error.code === 'LISA_RECONNECT_REQUIRED') token = null;
-      throw Error(errors[error.code] || 'LISA Cloud is temporarily unavailable. Try again or use Workspace.');
+      throw Object.assign(Error(errors[error.code] || 'LISA Cloud is temporarily unavailable. Try again or use Workspace.'), { code: error.code });
     }
   }
 
