@@ -117,6 +117,7 @@ async function connect(service,user,token) {
       generation++;
       session.stop();
       currentSession=null;
+      LisaCloud.setIdentity(null);
       window.KittyWorkspace.activate(null);
       paintAccount(null);
       syncState('error','Access ended');
@@ -209,6 +210,7 @@ async function begin() {
     connectedUser=user;
     if(!user){
       paintAccount(null);
+      LisaCloud.setIdentity(null);
       if(wasSignedIn)window.KittyWorkspace.activate(null);
       syncState('demo','Demo mode');
       return;
@@ -219,6 +221,7 @@ async function begin() {
       const session=await connect(service,user,token);
       if(token!==generation){session.stop();return}
       currentSession=session;
+      LisaCloud.setIdentity({uid:user.uid,getToken:()=>user.getIdToken()});
       window.KittyWorkspace.activate(session);
       paintAccount(user);
       if(login.open)login.close();

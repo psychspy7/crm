@@ -6,9 +6,18 @@
 <aside id="kitty-chat" aria-labelledby="k-title" hidden>
   <header class="k-heading">
     <div class="k-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 14.7 9.3 22 12 14.7 14.7 12 22 9.3 14.7 2 12 9.3 9.3Z"/></svg></div>
-    <div><h2 id="k-title">Lisa</h2><p>Workspace assistant</p></div>
+    <div><h2 id="k-title">LISA</h2><p>Kitty Labs</p></div>
     <button type="button" data-k-close class="icon-btn" aria-label="Close Lisa">×</button>
   </header>
+  <div class="k-modes" aria-label="LISA answer mode">
+    <button type="button" data-mode="workspace" aria-pressed="true">Workspace</button>
+    <button type="button" data-mode="cloud" aria-pressed="false" hidden>LISA Cloud</button>
+  </div>
+  <div class="k-mode-bar">
+    <p class="k-mode-status"></p>
+    <button type="button" data-k-action="withdraw" hidden>Withdraw consent</button>
+  </div>
+  <div class="sr-only k-announcement" role="status"></div>
   <div class="k-feed" role="log" aria-label="Conversation with Lisa" aria-live="polite"></div>
   <form class="k-composer">
     <label class="sr-only" for="lisa-question">Question for Lisa</label>
@@ -29,6 +38,8 @@
 <script src="/assets/crm.js"></script>
 <script src="/assets/company-profile.js"></script>
 <script src="/assets/lisa-knowledge.js"></script>
+<script src="/assets/lisa-skills.js"></script>
+<script src="/assets/lisa-cloud.js"></script>
 <script src="/assets/lisa.js"></script>
 <script type="module" src="/assets/cloud.js"></script>
 </body></html>

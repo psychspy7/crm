@@ -4,7 +4,13 @@ A sales workspace for managing opportunities, contacts, drafts and follow-up wor
 
 ## Demo and team workspace
 
-The public demo uses fictional records. Demo changes use browser storage. Select **Team sign-in** to open the private Firestore workspace with an invited email address. The private workspace starts empty. Lisa processes company and CRM queries in the browser and links to supporting records or public pages.
+The public demo uses fictional records. Demo changes use browser storage. Select **Team sign-in** to open the private Firestore workspace with an invited email address. The private workspace starts empty.
+
+### LISA
+
+**Workspace** uses current CRM records and public company references in the browser. LISA also supports KittyCorp product lookups, the time in IST or UTC, arithmetic, common Hindi and Hinglish CRM phrases, and browser read-aloud. These skills are adapted from [Kitty Labs’ LISA project](https://github.com/psychspy7/LISA-).
+
+**LISA Cloud** connects signed-in members to the existing LISA Beta gateway after they review the current consent policy. It sends questions typed into Cloud and its recent Cloud turns. The gateway receives the web app version and pseudonymous IDs for consent, without access to Workspace data. The CRM integration uses device and consent registration and skips Beta conversation archiving. Members can disconnect by selecting **Withdraw consent**.
 
 Email and WhatsApp are opportunity channels. The inbox saves drafts and replies for review in the workspace. Direct message delivery and external workflow services require a separate integration.
 

@@ -126,6 +126,22 @@ dialog::backdrop {background:#071007b8;backdrop-filter:blur(3px)}
 .callout,.fact {background:#222e22;border-color:#394c37;color:#dae6d5}
 #kitty-chat {display:flex;visibility:visible;position:fixed;inset:0 0 0 auto;margin:0;width:min(var(--lisa-width),100vw);height:100dvh;max-width:none;max-height:none;z-index:12;border:0;border-left:1px solid #3d4d38;border-radius:0;background:#181f18;color:var(--ink);padding:0;box-shadow:-12px 0 36px #080f0740}
 .k-heading {min-height:var(--top);background:#1f291e;border-color:#354532}
+.k-modes {display:flex;gap:5px;padding:11px 13px 2px;background:#181f18}
+.k-modes button {min-height:36px;padding:5px 11px;border-radius:7px;border:1px solid transparent;color:#afbcaa;background:transparent;cursor:pointer;font-weight:650}
+.k-modes button[aria-pressed="true"] {color:#e8f7d9;border-color:#42563a;background:#2a3825}
+.k-modes button:hover {color:#eef6e5;background:#253122}
+.k-mode-bar {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:2px 13px 9px;border-bottom:1px solid #354532}
+.k-mode-status {margin:0;font-size:11px;color:#b8c3b1}
+.k-mode-bar button,.k-message-actions button {color:#c9dbbd;background:transparent;border:0;padding:0;cursor:pointer;font-size:11px;text-decoration:underline;text-underline-offset:2px}
+.k-mode-bar button {white-space:nowrap}
+.k-message-actions {display:flex;gap:13px;margin-top:8px}
+.k-consent {padding:14px;border:1px solid #495d40;background:#222d20;border-radius:10px}
+.k-consent h3 {color:#f1f5ec;font-size:16px;margin:0 0 7px}
+.k-consent p {font-size:13px;color:#d4e1cd;margin:0 0 11px}
+.k-consent>a {font-size:12px}
+.k-consent-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.k-consent-actions [data-mode] {color:#dae6d1;background:transparent;border:1px solid #56694a;border-radius:8px;padding:7px 9px;cursor:pointer}
+.k-error {color:#ffd1b5;border:1px solid #705243;background:#352b23;padding:9px 11px;border-radius:8px;margin:10px 0 0}
 .k-heading p,.k-welcome p {color:#aeb9a9}
 .k-emblem {background:#303f26;border-color:#526840;color:#d3fa73}
 .k-emblem svg {width:23px;height:23px}
