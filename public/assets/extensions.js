@@ -36,7 +36,9 @@ function editDeal(id) {
     ['amount','Deal value (USD)','number',0,true],
     ['nextDate','Follow-up date','date',0,false]
   ];
-  const inputs=fields.map(([name,label,type,max,required])=>'<label class="edit-field"><span>'+label+'</span><input class="field" name="'+name+'" type="'+type+'" value="'+esc(d[name])+'" '+(required?'required ':'')+(max?'maxlength="'+max+'"':type==='number'?'min="1" max="99999999" step="1"':'')+'></label>').join('');
+  if(d.stage===4)fields.push(['date','Close date','date',0,true]);
+  if(d.stage===5)fields.push(['closedOn','Close date','date',0,false]);
+  const inputs=fields.map(([name,label,type,max,required])=>'<label class="edit-field"><span>'+label+'</span><input class="field" name="'+name+'" type="'+type+'" value="'+esc(d[name])+'" '+(required?'required ':'')+(max?'maxlength="'+max+'"':type==='number'?'min="1" max="99999999" step="1"':'')+(['date','closedOn'].includes(name)?' max="'+asOf+'"':'')+'></label>').join('');
   showDialog('Edit deal','<form id="edit-form" data-id="'+esc(id)+'"><div class="edit-grid">'+inputs+'</div><div class="actionrow"><button class="btn primary" type="submit">Save changes</button>'+btn('Cancel','deal:'+id)+'</div></form>');
 }
 
@@ -47,6 +49,10 @@ function applyEdit(form) {
   const values=Object.fromEntries(new FormData(form));
   for(const key of Object.keys(values))values[key]=values[key].trim();
   if(!values.company||!values.person){toast('Enter a company and contact');return}
+  if((values.date&&d.stage!==4)||(values.closedOn&&d.stage!==5)){
+    toast('The stage changed. Reopen the deal and review its close date.');
+    return;
+  }
   values.amount=Number(values.amount);
   Object.assign(d,values);
   log(d,'Updated deal details','note');

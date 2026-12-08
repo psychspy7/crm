@@ -14,6 +14,8 @@ The public demo uses fictional records. Demo changes use browser storage. Select
 
 Email and WhatsApp are opportunity channels. The inbox saves drafts and replies for review in the workspace. Direct message delivery and external workflow services require a separate integration.
 
+The overview shows the next seven days of follow-ups alongside conversations awaiting review. **Analytics** reports won revenue, win rate, closed outcomes, and source performance over a selectable reporting period. Win rate counts dated won and lost deals. Edit a closed deal to correct its close date.
+
 ## Run locally
 
 Serve the `public` folder with any static file server, for example `python -m http.server 8000 --directory public`. Open [the local workspace](http://localhost:8000). Sign-in uses the authorized production domain for email link callbacks.

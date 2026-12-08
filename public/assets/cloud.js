@@ -1,4 +1,5 @@
 const firebaseVersion = '12.12.1';
+const firebaseBase = 'https://www.gstatic.com/firebasejs/'+firebaseVersion+'/';
 // Firebase web configuration identifies the project. Firestore rules grant record access.
 const config = {
   apiKey: 'AIzaSyAgg131fEL-rTr44RKgR-gs_bOr3-FcPVU',
@@ -27,11 +28,10 @@ function syncState(state,text) {
 
 function firebase() {
   if(!sdkPromise){
-    const base='https://www.gstatic.com/firebasejs/'+firebaseVersion+'/';
-    sdkPromise=Promise.all(['app','auth','firestore'].map(part=>import(base+'firebase-'+part+'.js')))
-      .then(([core,auth,fs])=>{
+    sdkPromise=Promise.all(['app','auth'].map(part=>import(firebaseBase+'firebase-'+part+'.js')))
+      .then(([core,auth])=>{
         const app=core.initializeApp(config);
-        return {auth,fs,login:auth.getAuth(app),database:fs.getFirestore(app)};
+        return {app,auth,login:auth.getAuth(app)};
       }).catch(error=>{sdkPromise=null;throw error});
   }
   return sdkPromise;
@@ -80,7 +80,8 @@ function localRecords(previous,next) {
 }
 
 async function connect(service,user,token) {
-  const {fs,database}=service;
+  const fs=await import(firebaseBase+'firebase-firestore.js');
+  const database=fs.getFirestore(service.app);
   const member=fs.doc(database,...root,'members',user.email.toLowerCase());
   const workspace=fs.doc(database,...root);
   const membership=await fs.getDocFromServer(member);

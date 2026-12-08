@@ -15,7 +15,7 @@
       ['What does KittyCorp build?', 'brief'],
       ['Which deals need attention?', 'flag'],
       ['Pipeline ka forecast batao', 'chart'],
-      ['What is SecretChat?', 'inbox']
+      ['Give me a sales performance brief', 'note']
     ],
     cloud: [
       ['Write a friendly discovery call agenda.', 'brief'],
@@ -60,8 +60,10 @@
       if (turn.role === 'user') return '<div class="k-user"><span>You</span><p>'+esc(turn.text)+'</p></div>';
       const audio = 'speechSynthesis' in window && /[A-Za-z\p{Script=Devanagari}]/u.test(turn.text)
         ? '<button type="button" data-k-read="'+index+'">Read aloud</button>' : '';
+      const next = index === turns.length - 1 && turn.followups?.length
+        ? '<div class="k-next">'+turn.followups.map(question=>'<button type="button" data-k-question="'+esc(question)+'">'+esc(question)+' <span aria-hidden="true">↗</span></button>').join('')+'</div>' : '';
       return '<article class="k-response"><div class="k-byline">'+mark+'<strong>LISA</strong></div><p>'+esc(turn.text)+'</p><div class="k-sources">'+sources(turn.sources||[])+'</div>'
-        +'<div class="k-message-actions">'+audio+('<button type="button" data-k-copy="'+index+'">Copy</button>')+'</div></article>';
+        +'<div class="k-message-actions">'+audio+('<button type="button" data-k-copy="'+index+'">Copy</button>')+'</div>'+next+'</article>';
     }).join('');
   }
 
@@ -124,7 +126,7 @@
     const query = LisaSkills.adaptQuery(question);
     const fact = LisaSkills.clock(query) || LisaSkills.math(query) || LisaSkills.directory(query);
     if (fact) return fact;
-    const answer = LisaKnowledge.respond(query, focus);
+    const answer = lisaSalesInsights(query) || LisaKnowledge.respond(query, focus);
     if (answer.focus) focus = answer.focus;
     return LisaSkills.localize(question, query, answer);
   }
